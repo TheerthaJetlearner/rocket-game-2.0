@@ -39,13 +39,18 @@ player = Player()
 
 while True:
    for event in pygame.event.get():
-      if event.type == quit:
+      if event.type == pygame.QUIT:
          pygame.quit()
          exit(0)
-      pressed_keys = pygame.key.get_pressed()
+   pressed_keys = pygame.key.get_pressed()
+   player.update(pressed_keys)
 
-      player.update(pressed_keys)
-      
+   bg = pygame.image.load("/Users/amritanitin/Desktop/propython game developer/Rocket game/images/space.png")
+   bg = pygame.transform.scale(bg,(WIDTH-100,HEIGHT-100))
+   screen.blit(bg,(0,0))
+   
+   player.draw()
+   pygame.display.update()
 
 
 
